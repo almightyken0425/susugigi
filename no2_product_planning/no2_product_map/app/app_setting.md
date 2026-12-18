@@ -140,7 +140,7 @@
     - 使用行為不含記帳內容。
     - 使用行為不設定 user id。
 - **上游對應：**
-    - analyticsConsent 對應財務內容分析退出機制。
+    - `analyticsConsent` 僅為相容欄位，財務內容分析維持停用。未來須另行取得明確同意。
     - `usageAnalyticsConsent` 對應使用行為分析。
     - 兩者對應 AnalyticsPipeline。
 - **排除：**

@@ -8,7 +8,7 @@
 ## 多層 git 邊界
 
 - 各 module 層皆為獨立 git。
-- 層級與配對以產品註冊表為準。
+- 依公司 `company-impact` 核對有效層與 `~/Doc/ai-company/company_control/data/products/products_registry.md` 的配對。
 - 不在本 repo 追蹤 module 內容。
 - 跨層分支必須逐字一致。
 - 配對 commit 使用相同內容。
@@ -27,8 +27,8 @@
 
 ## 動工路由
 
-- 改動前必須使用 `product-scope`。
-- 先回答上游 review 四問。
+- 依任務核對適用的前置成果。涉及產品變更時，以 `product-scope` 查明影響，搭配公司方法核對產品配對。
+- 已確認的適用決議可沿用。需求、產品地圖或模組對應有缺口時，只補查受影響部分。
 - 設定遷移不改產品語意。
 - 所有 Markdown 必須使用 `doc-markdown`。
 - Spec 路徑另使用 `code-spec`。

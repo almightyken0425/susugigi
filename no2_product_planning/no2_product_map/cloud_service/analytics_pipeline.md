@@ -1,8 +1,8 @@
 # AnalyticsPipeline — 分析資料管道
 
-財務內容管道尚未啟動。
+財務內容分析維持停用。下列鏡像、回填、分析服務及啟動條件屬未啟用的規劃。啟用前必須另行取得明確同意，限定用途及適用資料，未獲同意時不得處理財務內容。
 
-使用行為事件獨立上線。
+使用行為事件獨立上線，需先取得同意，不含記帳內容。[財務備份](../app/cloud_sync.md)獨立運作。兩者均不授予財務內容分析權限。
 
 ---
 
@@ -64,12 +64,12 @@
     - 不鏡像 `users/{uid}/preferences`，Preference 無分析價值
     - 設定 BigQuery dataset 與 table schema
     - **Filter 規則:**
-        - 只 mirror analyticsConsent 為 true 的 user
+        - 只鏡像使用者明確同意該用途的資料。既有 `analyticsConsent` 值不能取代新同意流程。
         - 從 `users/{uid}/preferences` 讀取 flag
-    - 對既有 Firestore 資料執行一次性 backfill
+    - 既有資料也須在同意範圍內才能執行一次性回填。
     - 使用 fs-bq-import-collection 工具
 - **排除：**
-    - opt-out user 的資料，filter 過濾
+    - 未選擇、拒絕或已撤回同意的使用者資料
     - Preference 資料
 - **利弊：**
     - Extension 為 Google 託管
@@ -90,7 +90,7 @@
     - 避免提前啟用造成的 BigQuery storage 與維運開銷
     - 將分析架構與功能 ship 時程綁定
 - **做法：**
-    - 觸發條件擇一發生時 enable:
+    - 出現下列任一需求時，才評估是否啟動。完成獨立的同意流程並驗證未授權資料已排除後，才能執行後續步驟。
         - 個人化分析功能要 ship
         - macro_data B2B 變現要啟動
         - LEVEL_3 AI 顧問要 ship
@@ -150,8 +150,8 @@
     - 既有本機值統一重設為 false
     - 偏好設定不顯示此開關
     - 欄位仍同步至 Firestore
-    - BigQuery extension 讀取該 flag 作 filter
-    - 財務管線啟用前另行詢問
+    - 目前不以此欄位觸發鏡像、回填或分析。
+    - 財務管線啟用前須另行詢問並取得明確同意。
 - **排除：**
     - 目前不接受財務分析同意
 - **利弊：**
