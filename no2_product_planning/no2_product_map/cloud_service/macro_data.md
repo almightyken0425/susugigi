@@ -1,5 +1,7 @@
 # MacroData — 總體資料服務
 
+本文件描述未啟用的商業構想。[財務內容分析](analytics_pipeline.md)目前停用。未來如要處理帳務資料，須先取得涵蓋該用途的明確同意。去識別化及聚合不能取代同意。
+
 - **功能：**
     - 從使用者資料擷取聚合市場情資
     - 市場情資儀表板
@@ -11,7 +13,7 @@
     - K-Anonymity 隱私合規處理，聚合去識別化資料後對外提供 API
     - DataPipeline 從 BigQuery analytics warehouse 提取資料
     - 上游 BigQuery 透過 firestore-bigquery-export extension 從 Firestore 鏡像而來
-    - 僅含 analyticsConsent 為 true 的 user
+    - 僅涵蓋另行明確同意該用途的使用者與資料範圍。
     - BigQuery 啟動條件與 pipeline 設計依據 analytics pipeline 產品圖文件
 - **排除：**
     - 個人資料直接出售
@@ -39,12 +41,11 @@
 - **排除：**
     - 即時資料流
     - 個人層級資料的留存
-    - opt-out user 的資料，已在上游 BigQuery extension filter 過濾
+    - 未明確同意該用途的資料，包含未選擇、拒絕或已撤回的情形
 - **利弊：**
     - 批次處理降低成本
     - 資料即時性有限
-    - 上游 filter 確保 opt-out user 不被處理
-    - 符合 Settings 之下 Privacy 同意機制
+    - 必須先驗證上游能排除未授權資料。僅有歷史欄位值或備份紀錄不足以證明同意。
     - 需確保 K-Anonymity 隱私合規流程在管道中正確執行
 
 ---
